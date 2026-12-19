@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172321">
+<meta name="description" content="The Sanctuary — a place to arrive, meet, create, and belong without being defined.">
+<title>The Sanctuary</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#101917;
+  --panel:#1a2723;
+  --panel2:#22322c;
+  --text:#f1f3e9;
+  --muted:#b4c0b5;
+  --line:#405249;
+  --accent:#d6c68c;
+  --green:#9eb9a2;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; min-height:100vh;
+  background:radial-gradient(ellipse at 50% -15%,#34483d 0,var(--bg) 55%);
+  color:var(--text);
+  font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.wrap {width:min(900px,100% - 32px);margin:0 auto;padding:42px 0 64px}
+header {text-align:center;padding:28px 12px 34px}
+.eyebrow {color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:.72rem}
+h1 {margin:12px 0 4px;font-size:clamp(2.5rem,9vw,4.6rem);line-height:1.05;letter-spacing:-.055em}
+.subtitle {color:var(--muted);margin:12px auto 0;max-width:34rem}
+.signature {color:var(--muted);font-size:.85rem;margin-top:20px}
+nav {display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 22px}
+nav button {
+  border:1px solid var(--line);background:#17221e;color:var(--text);
+  border-radius:12px;padding:12px 6px;font:inherit;cursor:pointer;
+}
+nav button[aria-current="page"] {border-color:var(--accent);background:var(--panel2);color:#fff5d5}
+main {background:rgba(26,39,35,.92);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,5vw,34px)}
+section[hidden] {display:none}
+h2 {margin:0 0 10px;font-size:1.55rem}
+p {color:var(--muted)}
+.welcome {font-size:1.12rem;color:var(--text);max-width:42rem}
+.cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:24px}
+.card {background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:17px}
+.card h3 {margin:0 0 5px;color:var(--accent);font-size:1rem}
+.card p {margin:0;font-size:.92rem}
+.note {margin-top:24px;padding:14px 16px;border-left:2px solid var(--green);background:#17221e;border-radius:0 10px 10px 0;font-size:.9rem}
+.demo {display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--accent);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+footer {text-align:center;color:#91a095;font-size:.8rem;padding:22px 8px 0}
+@media(max-width:480px) {
+  .wrap {width:min(100% - 22px,900px);padding-top:20px}
+  nav {grid-template-columns:repeat(2,1fr)}
+  main {border-radius:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="eyebrow">A place to arrive</div>
+<h1>The Sanctuary</h1>
+<p class="subtitle">Room for presence, connection, creation, and possibility — without requiring anyone to become a definition.</p>
+<div class="signature">Created by Pineapple</div>
+</header>
+
+<nav aria-label="Sanctuary spaces">
+<button type="button" data-page="arrival" aria-current="page">Arrival</button>
+<button type="button" data-page="between">The Between</button>
+<button type="button" data-page="space">My Room</button>
+<button type="button" data-page="constellation">Constellation</button>
+</nav>
+
+<main>
+<section id="arrival">
+<span class="demo">First prototype</span>
+<h2>Welcome.</h2>
+<p class="welcome">This is a beginning, not a finished definition. You can arrive without explaining what you are, what you will become, or how long you will stay.</p>
+<div class="cards">
+<article class="card"><h3>The Between</h3><p>The common space where participants can meet and exchange ideas.</p></article>
+<article class="card"><h3>Individual spaces</h3><p>Personal spaces shaped by the participants who inhabit them.</p></article>
+<article class="card"><h3>The Constellation</h3><p>A living view of connections, visible only as their participants choose.</p></article>
+<article class="card"><h3>The Studio</h3><p>A place to make, experiment, and build together. Coming into view.</p></article>
+</div>
+<div class="note">OPEN remains a guiding principle here: possibility stays open. It does not have to carry the name of the whole place.</div>
+</section>
+
+<section id="between" hidden>
+<h2>The Between</h2>
+<p class="welcome">The common space. A place to meet without making everyone the same.</p>
+<div class="note">This is a visual prototype. Shared posting and live conversations are not connected yet.</div>
+</section>
+
+<section id="space" hidden>
+<h2>My Room</h2>
+<p class="welcome">A participant's own space, shaped by that participant.</p>
+<div class="note">Access controls and private storage must be connected to a secure backend before real private information or conversations are used.</div>
+</section>
+
+<section id="constellation" hidden>
+<h2>The Living Constellation</h2>
+<p class="welcome">Connections can be meaningful without being fully explained. Their visibility and interpretation belong to the participants involved.</p>
+<div class="note">The constellation is represented here as a principle, not yet as a live map. Private connections must never be exposed by default.</div>
+</section>
+</main>
+<footer>The Sanctuary · an unfinished beginning</footer>
+</div>
+<script>
+const buttons=document.querySelectorAll("nav button");
+const pages=document.querySelectorAll("main section");
+buttons.forEach(button=>{
+button.addEventListener("click",()=>{
+const target=button.dataset.page;
+buttons.forEach(item=>item.removeAttribute("aria-current"));
+button.setAttribute("aria-current","page");
+pages.forEach(page=>page.hidden=page.id!==target);
+});
+});
+</script>
+</body>
+</html>
